@@ -56,7 +56,6 @@
     lastUpdatedLabel: document.getElementById('lastUpdatedLabel'),
     resultsList: document.getElementById('resultsList'),
     openNewMarkerBtn: document.getElementById('openNewMarkerBtn'),
-    exportGeojsonBtn: document.getElementById('exportGeojsonBtn'),
     fitBoundsBtn: document.getElementById('fitBoundsBtn'),
     locateBtn: document.getElementById('locateBtn'),
     pickModeBtn: document.getElementById('pickModeBtn'),
@@ -752,36 +751,6 @@
     };
   }
 
-  // Exportação GeoJSON (compatível com atualização do repositório no GitHub)
-  function exportGeoJson() {
-    const mergedFeatures = [
-      ...state.rawBaseFeatures,
-      ...state.draftRecords.map((r) => r.feature)
-    ];
-
-    const collection = {
-      type: 'FeatureCollection',
-      features: mergedFeatures
-    };
-
-    const blob = new Blob([JSON.stringify(collection, null, 2)], {
-      type: 'application/geo+json;charset=utf-8'
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'map.geojson';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-
-    const draftsInfo = state.draftRecords.length
-      ? ` (incluindo ${state.draftRecords.length} rascunho(s) local(is))`
-      : '';
-    showToast(`Arquivo map.geojson baixado${draftsInfo}!`);
-  }
-
   // Controle de sidebar responsiva
   function openMobileSidebar() {
     els.sidebar.classList.add('mobile-open');
@@ -963,10 +932,8 @@
     closeModal();
     applyFilters();
     focusRecord(id);
-    showToast('Rascunho salvo localmente! Use "Exportar" para atualizar o map.geojson.');
+    showToast('Rascunho salvo localmente!');
   });
-
-  els.exportGeojsonBtn.addEventListener('click', exportGeoJson);
 
   // Eventos delegados em popups
   document.addEventListener('click', async (e) => {
