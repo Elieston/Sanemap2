@@ -1,0 +1,312 @@
+[17-Feb-2024 09:08:28 America/Fortaleza] PHP Warning:  file_get_contents(/home1/sanema75/public_html/sanemap/php/../data/mappop.geojson): Failed to open stream: No such file or directory in /home1/sanema75/public_html/sanemap/php/executada.php on line 62
+[28-Feb-2024 06:31:31 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:31:31 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:33:09 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:33:09 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:33:18 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:33:18 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:37:05 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:37:05 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:38:52 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:38:52 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:38:57 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:38:57 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:39:46 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:39:46 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT * FROM p...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:43:40 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:43:40 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT id, lati...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:46:44 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:46:44 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT id, lati...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:46:47 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:46:47 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT id, lati...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:49:45 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:49:45 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, ST_X(...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:50:15 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:50:15 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, ST_X(...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:50:28 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:50:28 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, ST_X(...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:52:16 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:52:16 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:19
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(19): mysqli->query('SELECT *, ST_X(...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 19
+[28-Feb-2024 06:53:42 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 06:53:42 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, ST_X(...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 06:56:59 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Invalid GIS data provided to function st_x. in /home1/sanema75/public_html/sanemap/php/API-json.php:17
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(17): mysqli->query('SELECT *, ST_X(...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 17
+[28-Feb-2024 06:59:13 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Invalid GIS data provided to function st_x. in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, X(WKT...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 07:00:56 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 07:00:56 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 07:01:04 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 07:01:04 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 07:03:18 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 07:03:18 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 19:25:23 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 19:25:23 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 19:25:47 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 19:25:47 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 19:26:48 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 19:26:48 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 19:27:53 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[28-Feb-2024 19:27:53 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[28-Feb-2024 19:30:05 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'endereco' in 'field list' in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:28
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(28): mysqli_query(Object(mysqli), 'INSERT INTO poi...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 28
+[28-Feb-2024 19:30:21 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'endereco' in 'field list' in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:28
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(28): mysqli_query(Object(mysqli), 'INSERT INTO poi...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 28
+[28-Feb-2024 19:30:30 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'endereco' in 'field list' in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:28
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(28): mysqli_query(Object(mysqli), 'INSERT INTO poi...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 28
+[28-Feb-2024 19:31:20 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.geojson' doesn't exist in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:28
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(28): mysqli_query(Object(mysqli), 'INSERT INTO geo...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 28
+[28-Feb-2024 19:31:35 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.geojson' doesn't exist in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:28
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(28): mysqli_query(Object(mysqli), 'INSERT INTO geo...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 28
+[28-Feb-2024 19:32:46 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'endereco' in 'field list' in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:28
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(28): mysqli_query(Object(mysqli), 'INSERT INTO poi...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 28
+[28-Feb-2024 19:38:17 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 11
+[28-Feb-2024 19:38:17 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 11
+[28-Feb-2024 19:38:17 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 11
+[28-Feb-2024 19:38:17 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/submit_to_db.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/submit_to_db.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/submit_to_db.php on line 11
+[28-Feb-2024 19:41:48 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:41:48 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:41:48 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:41:48 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:44 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:44 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:44 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:44 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:56 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:56 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:56 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:56 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:58 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:58 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:58 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:58 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:59 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:59 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:59 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:44:59 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:00 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:00 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:00 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:00 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:02 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:02 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:02 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 19:45:02 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:09 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:09 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:09 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:09 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:10 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:10 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:10 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:10 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:11 America/Fortaleza] PHP Warning:  Undefined variable $servername in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:11 America/Fortaleza] PHP Warning:  Undefined variable $username in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:11 America/Fortaleza] PHP Warning:  Undefined variable $dbname in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[28-Feb-2024 21:15:11 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user ''@'localhost' (using password: YES) in /home1/sanema75/public_html/sanemap/php/points.php:11
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/points.php(11): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL)
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/points.php on line 11
+[29-Feb-2024 20:56:01 America/Fortaleza] PHP Warning:  Undefined variable $database in /home1/sanema75/public_html/sanemap/php/API-json.php on line 9
+[29-Feb-2024 20:56:01 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: No database selected in /home1/sanema75/public_html/sanemap/php/API-json.php:18
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/API-json.php(18): mysqli->query('SELECT *, lat(W...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/API-json.php on line 18
+[07-Apr-2024 21:09:00 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/login.php:29
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/login.php(29): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/login.php on line 29
+[08-Apr-2024 06:42:08 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.sua_tabela' doesn't exist in /home1/sanema75/public_html/sanemap/php/mc_app.php:64
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/mc_app.php(64): mysqli->query('INSERT INTO sua...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/mc_app.php on line 64
+[08-Apr-2024 06:43:01 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.sua_tabela' doesn't exist in /home1/sanema75/public_html/sanemap/php/mc_app.php:64
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/mc_app.php(64): mysqli->query('INSERT INTO sua...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/mc_app.php on line 64
+[24-May-2024 19:38:44 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/bd001.php:30
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/bd001.php(30): mysqli->query('INSERT INTO usu...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/bd001.php on line 30
+[24-May-2024 19:39:15 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/login.php:29
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/login.php(29): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/login.php on line 29
+[24-May-2024 19:39:38 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/bd001.php:30
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/bd001.php(30): mysqli->query('INSERT INTO usu...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/bd001.php on line 30
+[24-May-2024 19:42:35 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/bd001.php:30
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/bd001.php(30): mysqli->query('INSERT INTO usu...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/bd001.php on line 30
+[04-Oct-2024 21:22:19 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/login.php:29
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/login.php(29): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/login.php on line 29
+[29-Mar-2025 15:59:57 America/Fortaleza] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'sanema75_SMU1.usuarios' doesn't exist in /home1/sanema75/public_html/sanemap/php/login.php:29
+Stack trace:
+#0 /home1/sanema75/public_html/sanemap/php/login.php(29): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home1/sanema75/public_html/sanemap/php/login.php on line 29

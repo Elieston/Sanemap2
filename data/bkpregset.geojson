@@ -1,0 +1,268 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "markerCoordinates": [
+          {
+            "type": "Feature",
+            "properties": {
+              "tipo":"out",
+              "endereço": "Entrada e saída de veiculos",
+              "observações": "principal"
+            },
+            "geometry": {
+              "coordinates": [
+                -49.23625808622083,
+                -16.69036859398544
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "tipo":"in",
+              "endereço": "Entrada e Saída de pessoas",
+              "observações": "principal"
+            },
+            "geometry": {
+              "coordinates": [
+                -49.23643901018562,
+                -16.69183277699817
+              ],
+              "type": "Point"
+            }
+          }
+        ],
+        "endereço": "Sede saneago",
+        "observações": "Administrativo"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -49.23603064933505,
+              -16.69043292963231
+            ],
+            [
+              -49.236328096228334,
+              -16.69026749469944
+            ],
+            [
+              -49.236596757938145,
+              -16.690129632146736
+            ],
+            [
+              -49.23690379989284,
+              -16.69012044130605
+            ],
+            [
+              -49.237105296175486,
+              -16.690193968016885
+            ],
+            [
+              -49.237287602335414,
+              -16.690405357152727
+            ],
+            [
+              -49.23738355294665,
+              -16.690625936871513
+            ],
+            [
+              -49.23741233812953,
+              -16.690901661162485
+            ],
+            [
+              -49.23730679245753,
+              -16.691232529785836
+            ],
+            [
+              -49.23656797275527,
+              -16.691710450120368
+            ],
+            [
+              -49.23597307877034,
+              -16.692252704562293
+            ],
+            [
+              -49.23561521712921,
+              -16.692252704580525
+            ],
+            [
+              -49.235269794930275,
+              -16.692114843458995
+            ],
+            [
+              -49.235106678891896,
+              -16.6919677914872
+            ],
+            [
+              -49.235001133220464,
+              -16.691609351832284
+            ],
+            [
+              -49.23504910852549,
+              -16.69130605621389
+            ],
+            [
+              -49.23520262950251,
+              -16.69107628648544
+            ],
+            [
+              -49.23543291096868,
+              -16.69084651648079
+            ],
+            [
+              -49.23603064933505,
+              -16.69043292963231
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "markerCoordinates": [
+          {
+          "type": "Feature",
+            "properties": {
+              "tipo":"in",
+              "endereço": "registro de entrada 01",
+              "observações": "principal"
+            },
+            "geometry": {
+              "coordinates": [
+                -50.464750972875436,
+                -18.441248541418275
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "tipo":"out",
+              "endereço": "Descarga 01",
+              "observações": "Abaixo da quadra de areia no lago"
+            },
+            "geometry": {
+              "coordinates": [
+                -50.46452097122986,
+                -18.443100090797373
+              ],
+              "type": "Point"
+            }
+          } 
+        ],
+        "endereço": "Tonico Bento",
+        "observações": "Regitros"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -50.47154895178301,
+              -18.438858248986918
+            ],
+            [
+              -50.4710585505112,
+              -18.442596049879512
+            ],
+            [
+              -50.46634055206994,
+              -18.444296481744615
+            ],
+            [
+              -50.465224466417,
+              -18.441088105656277
+            ],
+            [
+              -50.47154895178301,
+              -18.438858248986918
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "markerCoordinates": [
+          {
+          "type": "Feature",
+            "properties": {
+              "tipo":"out",
+              "endereço": "Descarga",
+              "observações": "principal"
+            },
+            "geometry": {
+              "coordinates": [
+                -50.43559947359472,
+                -18.4561617874607
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "tipo":"in",
+              "endereço": "registro Alexandrina",
+              "observações": "Olhando de frente para o lote é o registro da esquerda"
+            },
+            "geometry": {
+              "coordinates": [
+                -50.42956268084089,
+                -18.463491906514804
+              ],
+              "type": "Point"
+            }
+          } 
+        ],
+        "endereço": "Alexandrina",
+        "observações": "Regitros"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -50.43608937159004,
+              -18.45595192251878
+            ],
+            [
+              -50.435378229339136,
+              -18.4561617874607
+            ],
+            [
+              -50.43145904537647,
+              -18.46341696052272
+            ],
+            [
+              -50.4293730281058,
+              -18.46233769799842
+            ],
+            [
+              -50.43245464452818,
+              -18.456341671491728
+            ],
+            [
+              -50.43559947359472,
+              -18.45512745062335
+            ],
+            [
+              -50.43608937159004,
+              -18.45595192251878
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    }
+    
+  ]
+}

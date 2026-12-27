@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+</head>
+<meta charset="UTF-8">
+<body>
+    <h2>Insira as informações para o arquivo GeoJSON</h2>
+    <form action="inserir_geojson.php" method="post">
+        <fieldset>
+            <legend>Coordenadas e Marcadores</legend>
+            <div id="markers">
+                <div class="marker">
+                    <label for="endereco1">Endereço:</label><br>
+                    <input type="text" id="endereco1" name="enderecos[]"><br>
+                    <label for="observacoes1">Observações:</label><br>
+                    <input type="text" id="observacoes1" name="observacoes[]"><br>
+                    <label for="coordenadas1">Coordenadas (latitude, longitude):</label><br>
+                    <input type="text" id="coordenadas1" name="coordenadas[]"><br>
+                </div>
+            </div>
+            <button type="button" onclick="adicionarMarcador()">Adicionar Marcador</button>
+        </fieldset>
+        <input type="submit" value="Enviar">
+    </form>
+
+    <script>
+        let markerCount = 1;
+
+        function adicionarMarcador() {
+            markerCount++;
+            const div = document.createElement('div');
+            div.classList.add('marker');
+            div.innerHTML = `
+                <label for="endereco${markerCount}">Endereço:</label><br>
+                <input type="text" id="endereco${markerCount}" name="enderecos[]"><br>
+                <label for="observacoes${markerCount}">Observações:</label><br>
+                <input type="text" id="observacoes${markerCount}" name="observacoes[]"><br>
+                <label for="coordenadas${markerCount}">Coordenadas (latitude, longitude):</label><br>
+                <input type="text" id="coordenadas${markerCount}" name="coordenadas[]"><br>
+            `;
+            document.getElementById('markers').appendChild(div);
+        }
+    </script>
+</body>
+</html>

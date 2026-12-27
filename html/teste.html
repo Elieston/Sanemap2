@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário de Dados</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 5px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+    }
+
+    input[type="submit"] {
+      background-color: #4caf50;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    .confirmation-message {
+      text-align: center;
+      color: #4caf50;
+      margin-top: 10px;
+    }
+
+    .location-button {
+      background-color: #2C64C6;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .location-button:hover {
+      background-color: #1A3C8A;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Formulário de Dados</h2>
+    <button class="location-button" id="getLocationButton">Capturar Coordenadas</button>
+    <form id="dataForm" method="post" action="../php/points.php">
+      <label for="lat">Latitude:</label>
+      <input type="text" id="lat" name="lat" readonly>
+
+      <label for="lon">Longitude:</label>
+      <input type="text" id="lon" name="lon" readonly>
+
+      <label for="endereco">Endereço:</label>
+      <input type="text" id="endereco" name="endereco" required>
+
+      <label for="rede">Medida da rede:</label>
+      <input type="text" id="rede" name="rede">
+
+      <label for="profundidade">Profundidade:</label>
+      <input type="text" id="profundidade" name="profundidade" required>
+      
+      <label for="distancia">Distância:</label>
+      <input type="text" id="distancia" name="distancia" required>
+
+      <label for="lado">Lado:</label>
+      <input type="text" id="lado" name="lado" required>
+
+      <label for="observacoes">Observações:</label>
+      <input type="text" id="observacoes" name="observacoes">
+
+      <input type="submit" value="Salvar">
+    </form>
+    <div class="confirmation-message" id="confirmationMessage"></div>
+  </div>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      document.getElementById("lat").value = position.coords.latitude;
+      document.getElementById("lon").value = position.coords.longitude;
+      document.getElementById("getLocationButton").style.display = "none";
+    }
+
+    function getUrlParams() {
+      var searchParams = new URLSearchParams(window.location.search);
+      var params = {};
+      for (var param of searchParams.entries()) {
+        params[param[0]] = param[1];
+      }
+      return params;
+    }
+
+    function populateFormFields() {
+      var params = getUrlParams();
+      document.getElementById("lat").value = params.lat || '';
+      document.getElementById("lon").value = params.lng || '';
+
+      if (params.lat || params.lng) {
+        document.getElementById("getLocationButton").style.display = "none";
+      }
+    }
+
+    document.getElementById("dataForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      var form = this;
+
+      // Enviar o formulário usando Fetch API
+      fetch(form.action, {
+        method: form.method,
+        body: new FormData(form)
+      })
+      .then(function(response) {
+        if (response.ok) {
+          document.getElementById("confirmationMessage").textContent = "Informações enviadas com sucesso!";
+          form.reset();
+        } else {
+          document.getElementById("confirmationMessage").textContent = "Erro ao enviar as informações.";
+        }
+      })
+      .catch(function(error) {
+        document.getElementById("confirmationMessage").textContent = "Erro ao enviar as informações.";
+      });
+    });
+
+    document.getElementById("getLocationButton").addEventListener("click", function() {
+      getLocation();
+    });
+
+    populateFormFields();
+  </script>
+</body>
+</html>

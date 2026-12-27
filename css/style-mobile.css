@@ -1,0 +1,37 @@
+/* Estilos otimizados para dispositivos móveis */
+
+/* Estilo para o cabeçalho */
+header {
+    padding: 10px;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+/* Estilo para as seções de projeto */
+.project {
+    flex-direction: column;
+    padding: 20px;
+}
+
+.project img {
+    margin-bottom: 20px;
+}
+
+.project:nth-child(even) {
+    flex-direction: column-reverse;
+}
+
+.project h2 {
+    font-size: 20px;
+}
+
+.project p {
+    padding: 0;
+}
+
+/* Estilo para o rodapé */
+footer {
+    padding: 10px;
+}
