@@ -1,152 +1,389 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>ADM SaneMap</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="img/i2.png" type="image/jpeg">
-  <style>
-    #map {
-      height: 100vh;
-      width: 100%;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SaneMap — Painel Administrativo</title>
+  <meta name="description" content="Administração das marcações de redes do SaneMap: busca, edição, exclusão, inclusão e exportação GeoJSON.">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="icon" href="../img/i2.png" type="image/png">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet & MarkerCluster (versões fixas, mesmo padrão da página principal) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
+
+  <!-- Estilos compartilhados -->
+  <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-  <div id="map"></div>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet/dist/leaflet.css" />
-  <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol/dist/L.Control.Locate.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol/dist/L.Control.Locate.min.css" />
+<body class="adm-page">
+  <div id="map" role="application" aria-label="Mapa administrativo de redes de água"></div>
 
-  <script>
-    var map = L.map('map');
-    var customIcon = L.icon({
-      iconUrl: '../img/icon.png',
-      iconSize: [36, 44],
-      iconAnchor: [16, 32],
-      popupAnchor: [1, -34],
-      tooltipAnchor: [16, -28],
-      
-    });
-    var geojsonIcon = L.icon({
-    iconUrl: '../img/mar2.png',
-    iconSize: [25, 37],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    tooltipAnchor: [16, -28],
-    });
+  <!-- Barra superior compacta (mobile) -->
+  <header class="mobile-topbar" aria-label="Controles principais">
+    <button id="mobileMenuBtn" class="icon-btn" type="button" aria-label="Abrir painel administrativo" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="mobile-brand">
+      <img src="../img/i2.png" alt="" class="brand-logo-sm">
+      <span>SaneMap</span>
+      <span class="brand-badge">ADM</span>
+    </div>
+    <button id="mobileSearchBtn" class="icon-btn" type="button" aria-label="Buscar marcação">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+  </header>
 
-    function initializeMap(userLatLng) {
-      map.setView(userLatLng, 16);
+  <!-- Botão para reabrir painel quando recolhido (desktop) -->
+  <button id="sidebarOpenBtn" class="sidebar-reopen-btn hidden" type="button" aria-label="Mostrar painel lateral" title="Mostrar painel lateral">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+      <line x1="9" y1="3" x2="9" y2="21"></line>
+      <polyline points="13 9 16 12 13 15"></polyline>
+    </svg>
+    <span>Painel ADM</span>
+  </button>
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: 'Map data © OpenStreetMap contributors'
-      }).addTo(map);
+  <!-- Backdrop mobile -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-      var marker = L.marker(userLatLng, { icon: customIcon }).addTo(map);
+  <!-- Painel lateral -->
+  <aside id="sidebar" class="sidebar" aria-label="Painel administrativo de marcações">
+    <div class="sidebar-header">
+      <a href="../index.html" class="brand">
+        <img src="../img/i2.png" alt="SaneMap" class="brand-logo">
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>SaneMap</h1>
+            <span class="brand-badge">ADM</span>
+          </div>
+          <span>Gerenciamento de Redes</span>
+        </div>
+      </a>
+      <button id="sidebarCloseBtn" class="icon-btn ghost" type="button" aria-label="Recolher painel" title="Recolher painel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
 
-      fetch("../data/map.geojson")
-        .then(response => response.json())
-        .then(data => {
-          var markersLayer = L.layerGroup().addTo(map);
-          var markers = data.features;
+    <!-- Navegação entre páginas -->
+    <nav class="nav-tabs nav-tabs-3" aria-label="Seções do sistema">
+      <a href="../index.html" class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        Redes
+      </a>
+      <a href="../regset.html" class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        Setores
+      </a>
+      <a href="./adm.html" class="nav-tab active" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        ADM
+      </a>
+    </nav>
 
-          markers.forEach(marker => {
-            var coordinates = marker.geometry.coordinates;
-            var latlng = L.latLng(coordinates[1], coordinates[0]);
+    <!-- Estatísticas -->
+    <div class="stats-grid" aria-live="polite">
+      <div class="stat-card">
+        <span id="statVisible" class="stat-value">—</span>
+        <span class="stat-label">Visíveis</span>
+      </div>
+      <div class="stat-card">
+        <span id="statTotal" class="stat-value">—</span>
+        <span class="stat-label">Ativos</span>
+      </div>
+      <div class="stat-card">
+        <span id="statPending" class="stat-value">0</span>
+        <span class="stat-label">Pendentes</span>
+      </div>
+    </div>
 
-            var markerPopupContent = "Endereço: " + marker.properties.endere\u00e7o + "<br>" +
-                                 "Rede: " + marker.properties["rede(tipo)"] + "<br>" +
-                                 "Profundidade: " + marker.properties.profundidade + "<br>" +
-                                 "Distância: " + marker.properties.dist\u00e2ncia + "<br>" +
-                                 "Lado: " + marker.properties.lado + "<br>" +
-                                 "Observações: " + marker.properties.observa\u00e7\u00f5es +
-                                     '<br><button onclick="deleteMarker(' + latlng.lat + ', ' + latlng.lng + ')">Excluir</button>';
+    <!-- Modo de persistência -->
+    <div class="adm-mode-row">
+      <span class="adm-mode-label">
+        <span id="modeDot" class="adm-mode-dot" aria-hidden="true"></span>
+        <label for="syncModeSelect">Salvar em:</label>
+      </span>
+      <select id="syncModeSelect" class="adm-mode-select" aria-label="Modo de salvamento das alterações">
+        <option value="local">Local (Exportar GeoJSON)</option>
+        <option value="php">Servidor PHP (direto)</option>
+      </select>
+    </div>
 
-            var markerOptions = {
-              icon: geojsonIcon, // Usando o ícone personalizado para os marcadores
-              title: marker.properties.endereço,
-              riseOnHover: true
-            };
+    <!-- Barra de alterações pendentes -->
+    <div id="pendingBar" class="pending-bar hidden" role="status" aria-live="polite">
+      <span id="pendingBarText" class="pending-bar-text">0 alterações locais</span>
+      <div class="pending-bar-actions">
+        <button id="discardChangesBtn" class="text-btn" type="button">Descartar</button>
+      </div>
+    </div>
 
-            var marker = L.marker(latlng, markerOptions).addTo(markersLayer);
-            marker.bindPopup(markerPopupContent);
-          });
-        });
+    <!-- Busca -->
+    <div class="sidebar-section">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar endereço, rede, obs., coord...." autocomplete="off" aria-label="Buscar marcações">
+        <button id="clearSearchBtn" class="clear-input-btn hidden" type="button" aria-label="Limpar busca">×</button>
+      </div>
+    </div>
 
-      map.on('click', function(e) {
-        var latlng = e.latlng;
-        var popupContent = "Latitude: " + latlng.lat.toFixed(6) + "<br>" +
-                           "Longitude: " + latlng.lng.toFixed(6);
+    <!-- Filtros -->
+    <div class="sidebar-section">
+      <div class="section-row">
+        <span class="section-title">Diâmetro da rede</span>
+        <button id="resetFiltersBtn" class="text-btn hidden" type="button">Limpar filtros</button>
+      </div>
+      <div id="diameterFilters" class="chip-group" role="group" aria-label="Filtrar por diâmetro">
+        <button class="chip active" data-diameter="all" type="button">Todos</button>
+        <button class="chip" data-diameter="60" type="button"><span class="dot" style="background:#0284c7"></span>60mm</button>
+        <button class="chip" data-diameter="75" type="button"><span class="dot" style="background:#0d9488"></span>75mm</button>
+        <button class="chip" data-diameter="100" type="button"><span class="dot" style="background:#7c3aed"></span>100mm</button>
+        <button class="chip" data-diameter="150" type="button"><span class="dot" style="background:#ea580c"></span>150mm</button>
+        <button class="chip" data-diameter="200" type="button"><span class="dot" style="background:#dc2626"></span>200mm+</button>
+        <button class="chip" data-diameter="other" type="button"><span class="dot" style="background:#475569"></span>Outros</button>
+      </div>
 
-        var popup = L.popup()
-          .setLatLng(latlng)
-          .setContent(popupContent)
-          .openOn(map);
-      });
-    }
+      <div class="filter-row-inline">
+        <div class="select-wrap">
+          <label for="locationFilter" class="sr-only">Filtrar por posição</label>
+          <select id="locationFilter">
+            <option value="all">Rua e calçada</option>
+            <option value="rua">Apenas rua</option>
+            <option value="calcada">Apenas calçada / passeio</option>
+          </select>
+        </div>
+        <label class="toggle-pill" title="Exibir polígonos de setores no mapa">
+          <input id="toggleSectors" type="checkbox">
+          <span>Setores</span>
+        </label>
+      </div>
 
-    function requestLocation() {
-      if ('geolocation' in navigator) {
-        navigator.geolocation.getCurrentPosition(function(position) {
-          var userLatLng = L.latLng(position.coords.latitude, position.coords.longitude);
-          initializeMap(userLatLng);
-        }, function(error) {
-          console.error("Erro ao obter a localização:", error);
-          // Utiliza a localização padrão (Goiânia)
-          var defaultLatLng = L.latLng(-16.6869, -49.2648);
-          initializeMap(defaultLatLng);
-        });
-      } else {
-        console.error("Navegador não suporta geolocalização");
-        // Utiliza a localização padrão (Goiânia)
-        var defaultLatLng = L.latLng(-16.6869, -49.2648);
-        initializeMap(defaultLatLng);
-      }
-    }
+      <div class="filter-row-admin">
+        <div class="select-wrap">
+          <label for="statusFilter" class="sr-only">Filtrar por status administrativo</label>
+          <select id="statusFilter">
+            <option value="all">Todos os registros</option>
+            <option value="pending">Apenas pendentes (novos / editados)</option>
+            <option value="no-date">Sem data de inclusão</option>
+            <option value="with-wkt">Compatíveis com edição PHP (WKT)</option>
+          </select>
+        </div>
+      </div>
+    </div>
 
-    function deleteMarker(lat, lon) {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', '../php/delete_marker.php?lat=' + lat + '&lon=' + lon, true);
-      xhr.onload = function() {
-        if (xhr.status === 200) {
-          var response = JSON.parse(xhr.responseText);
-          if (response.success) {
-            alert(response.message); // Exibir mensagem de sucesso
-            // Atualizar o mapa, remover a marcação, etc.
-          } else {
-            alert(response.message); // Exibir mensagem de erro
-          }
-        } else {
-          alert('Erro ao excluir a marcação. Por favor, tente novamente mais tarde.');
-        }
-      };
-      xhr.send();
-    }
+    <!-- Lista de resultados -->
+    <div class="results-header">
+      <span id="resultsLabel" class="section-title">Resultados</span>
+      <span id="lastUpdatedLabel" class="muted-meta"></span>
+    </div>
+    <div id="resultsList" class="results-list" role="list">
+      <div class="empty-state">Carregando marcações de <code>data/map.geojson</code>...</div>
+    </div>
 
-    document.addEventListener('DOMContentLoaded', function() {
-      requestLocation();
+    <!-- Ações do rodapé -->
+    <div class="sidebar-footer">
+      <button id="openNewMarkerBtn" class="btn btn-primary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nova marcação
+      </button>
+      <button id="exportGeojsonBtn" class="btn btn-secondary" type="button" title="Baixar map.geojson com todas as inclusões, edições e exclusões aplicadas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Exportar
+      </button>
+    </div>
+  </aside>
 
-      
+  <!-- Ações flutuantes no mapa -->
+  <div class="map-fab-stack" aria-label="Ações rápidas do mapa">
+    <button id="fitBoundsBtn" class="map-fab" type="button" title="Centralizar nos registros" aria-label="Centralizar nos registros">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 3h6v6"></path>
+        <path d="M9 21H3v-6"></path>
+        <path d="M21 3l-7 7"></path>
+        <path d="M3 21l7-7"></path>
+      </svg>
+    </button>
+    <button id="locateBtn" class="map-fab" type="button" title="Minha localização (GPS)" aria-label="Ir para minha localização">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="6"></line>
+        <line x1="12" y1="18" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="6" y2="12"></line>
+        <line x1="18" y1="12" x2="22" y2="12"></line>
+      </svg>
+    </button>
+    <button id="pickModeBtn" class="map-fab" type="button" title="Marcar novo ponto no mapa" aria-label="Marcar ponto clicando no mapa" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <line x1="12" y1="7" x2="12" y2="13"></line>
+        <line x1="9" y1="10" x2="15" y2="10"></line>
+      </svg>
+    </button>
+    <button id="coordModeBtn" class="map-fab" type="button" title="Consultar coordenadas ao clicar" aria-label="Consultar coordenadas clicando no mapa" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="12" y1="3" x2="12" y2="7"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+        <line x1="3" y1="12" x2="7" y2="12"></line>
+        <line x1="17" y1="12" x2="21" y2="12"></line>
+      </svg>
+    </button>
+  </div>
 
-      var buttonContainer = document.createElement('div');
-      buttonContainer.style.marginLeft = "10px";
-      buttonContainer.appendChild(insertButton);
+  <!-- Banner de modo seleção / consulta no mapa -->
+  <div id="mapModeBanner" class="pick-banner hidden" role="status">
+    <span id="mapModeBannerText">Clique em qualquer ponto do mapa para inserir uma marcação</span>
+    <button id="cancelMapModeBtn" type="button">Cancelar</button>
+  </div>
 
-      document.body.appendChild(buttonContainer);
-    });
+  <!-- Banner de status/erro de carregamento -->
+  <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="statusBannerText">Carregando marcações...</span>
+  </div>
 
-    L.control.locate({
-      position: 'topleft',
-      drawCircle: false,
-      follow: false,
-      setView: 'once',
-      strings: {
-        title: "Mostrar minha localização"
-      }
-    }).addTo(map);
-    
-  </script>
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal: Criar / Editar marcação -->
+  <div id="markerModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Nova marcação</h2>
+          <p id="modalSubtitle" class="modal-subtitle">Preencha os dados da marcação para salvar no painel administrativo.</p>
+        </div>
+        <button id="closeModalBtn" class="icon-btn ghost" type="button" aria-label="Fechar janela">×</button>
+      </div>
+
+      <form id="markerForm" class="modal-form">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="inputLat">Latitude *</label>
+            <input id="inputLat" name="lat" type="number" step="any" required placeholder="-18.450000">
+          </div>
+          <div class="form-field">
+            <label for="inputLng">Longitude *</label>
+            <input id="inputLng" name="lng" type="number" step="any" required placeholder="-50.446000">
+          </div>
+        </div>
+
+        <div class="form-inline-actions">
+          <button id="useGpsBtn" class="btn btn-secondary btn-sm" type="button">Usar meu GPS</button>
+          <button id="pickOnMapBtn" class="btn btn-secondary btn-sm" type="button">Escolher no mapa</button>
+        </div>
+
+        <div class="form-field">
+          <label for="inputEndereco">Endereço *</label>
+          <input id="inputEndereco" name="endereco" type="text" required placeholder="Rua, número, quadra, lote e bairro">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="inputRede">Rede / diâmetro</label>
+            <input id="inputRede" name="rede" type="text" list="redeSuggestions" placeholder="Ex: 60mm rua">
+            <datalist id="redeSuggestions">
+              <option value="60mm rua"></option>
+              <option value="60mm calçada"></option>
+              <option value="75mm rua"></option>
+              <option value="100mm rua"></option>
+              <option value="150mm rua"></option>
+              <option value="200mm rua"></option>
+            </datalist>
+          </div>
+          <div class="form-field">
+            <label for="inputProfundidade">Profundidade</label>
+            <input id="inputProfundidade" name="profundidade" type="text" placeholder="Ex: 80cm">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="inputDistancia">Distância</label>
+            <input id="inputDistancia" name="distancia" type="text" placeholder="Ex: 150cm do meio-fio">
+          </div>
+          <div class="form-field">
+            <label for="inputLado">Lado</label>
+            <input id="inputLado" name="lado" type="text" list="ladoSuggestions" placeholder="Ex: par ou ímpar">
+            <datalist id="ladoSuggestions">
+              <option value="par"></option>
+              <option value="ímpar"></option>
+              <option value="mesmo lado"></option>
+              <option value="lado oposto"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="inputObservacoes">Observações</label>
+          <textarea id="inputObservacoes" name="observacoes" rows="2" placeholder="Pontos de referência ou detalhes úteis..."></textarea>
+        </div>
+
+        <div id="modalModeNote" class="github-pages-note">
+          <strong>Modo Local (GeoJSON):</strong> as alterações ficam salvas neste navegador até você clicar em <strong>Exportar</strong> e substituir o arquivo <code>data/map.geojson</code>.
+        </div>
+
+        <div class="modal-actions">
+          <button id="copyFeatureBtn" class="btn btn-secondary" type="button">Copiar GeoJSON</button>
+          <button id="submitMarkerBtn" type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmação (excluir marcação / descartar alterações) -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="confirmTitle">Confirmar ação</h2>
+          <p id="confirmSubtitle" class="modal-subtitle">Essa ação precisa da sua confirmação.</p>
+        </div>
+        <button id="closeConfirmBtn" class="icon-btn ghost" type="button" aria-label="Fechar janela">×</button>
+      </div>
+      <div id="confirmBody" class="confirm-target"></div>
+      <div class="modal-actions">
+        <button id="cancelConfirmBtn" class="btn btn-secondary" type="button">Cancelar</button>
+        <button id="executeConfirmBtn" class="btn btn-danger" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts na ordem correta: Leaflet -> MarkerCluster -> App ADM -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="../js/adm.js"></script>
 </body>
 </html>
